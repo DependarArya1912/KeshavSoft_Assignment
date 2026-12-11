@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width,initial-scale=1" name="viewport"/>
+  <title>
+   Reception &amp; Doctor Desk
+  </title>
+  <link href="/doctor.css" rel="stylesheet"/>
+ </head>
+ <body>
+  <header>
+   <div>
+    <h1>
+     Appointment management
+    </h1>
+    <small>
+     Reception &amp; Doctor Desk
+    </small>
+   </div>
+   <div class="header-actions">
+    <a class="display-link" href="/display" rel="noopener" target="_blank"
+       aria-label="Open Waiting Room Display (opens in a new tab)">
+     <svg aria-hidden="true" viewBox="0 0 24 24">
+      <rect x="3" y="3" width="18" height="13" rx="2"/>
+      <path d="M12 16v5M8 21h8"/>
+     </svg>
+     <span>Open Waiting Room Display</span>
+     <svg aria-hidden="true" viewBox="0 0 24 24">
+      <path d="M13 5h6v6M19 5l-9 9M19 13v6H5V5h6"/>
+     </svg>
+    </a>
+    <span id="connection" role="status">
+     Connecting…
+    </span>
+   </div>
+  </header>
+  <main>
+   <section class="panel">
+    <h2>
+     Register patient
+    </h2>
+    <form id="form">
+     <label>
+      Patient name
+      <input autocomplete="off" id="name" maxlength="60" minlength="2" placeholder="Full name" required=""/>
+     </label>
+     <label>
+      Mobile number
+      <input id="mobile" inputmode="numeric" maxlength="10" pattern="[0-9]{10}" placeholder="10 digits" required=""/>
+     </label>
+     <button id="register">
+      Register patient
+     </button>
+    </form>
+   </section>
+   <div class="counts">
+    <div>
+     <small>
+      <svg aria-hidden="true" viewbox="0 0 24 24">
+       <circle cx="9" cy="7" r="3">
+       </circle>
+       <path d="M3 20v-3a6 6 0 0 1 12 0v3M16 4a3 3 0 0 1 0 6m2 3a5 5 0 0 1 3 5v2">
+       </path>
+      </svg>
+      Waiting
+     </small>
+     <strong id="Waiting">
+      0
+     </strong>
+    </div>
+    <div>
+     <small>
+      <svg aria-hidden="true" viewbox="0 0 24 24">
+       <path d="M4 3h4l2 5-3 2a14 14 0 0 0 7 7l2-3 5 2v4c-9 2-19-8-17-17Z">
+       </path>
+      </svg>
+      Called
+     </small>
+     <strong id="Called">
+      0
+     </strong>
+    </div>
+    <div>
+     <small>
+      <svg aria-hidden="true" viewbox="0 0 24 24">
+       <circle cx="12" cy="12" r="9">
+       </circle>
+       <path d="m8 12 3 3 5-6">
+       </path>
+      </svg>
+      Completed
+     </small>
+     <strong id="Completed">
+      0
+     </strong>
+    </div>
+   </div>
+   <p id="message" role="alert">
+   </p>
+   <section class="panel">
+    <div class="heading">
+     <h2>
+      Patient queue
+     </h2>
+     <div class="queue-filters">
+      <input id="search" type="search" aria-label="Search patients" placeholder="Search name, token or mobile"/>
+      <label style="flex:none;min-width:0">
+      <select aria-label="Filter by status" id="filter">
+       <option>
+        All statuses
+       </option>
+       <option>
+        Waiting
+       </option>
+       <option>
+        Called
+       </option>
+       <option>
+        Completed
+       </option>
+      </select>
+     </label>
+     </div>
+    </div>
+    <div class="table">
+     <table>
+      <thead>
+       <tr>
+        <th>
+         Token
+        </th>
+        <th>
+         Patient name
+        </th>
+        <th>
+         Mobile
+        </th>
+        <th>
+         Status
+        </th>
+        <th>
+         Actions
+        </th>
+       </tr>
+      </thead>
+      <tbody id="rows">
+      </tbody>
+     </table>
+    </div>
+   </section>
+  </main>
+  <dialog id="slip">
+   <h2>
+    Appointment token
+   </h2>
+   <div class="token" id="slipToken">
+   </div>
+   <p id="slipName">
+   </p>
+   <p id="slipMobile">
+   </p>
+   <div class="dialog-actions">
+    <button class="secondary" id="closeSlip">
+     Close
+    </button>
+    <button id="print">
+     Print slip
+    </button>
+   </div>
+  </dialog>
+  <dialog id="nextDialog">
+   <h2>
+    Appointment completed
+   </h2>
+   <p id="nextText">
+   </p>
+   <div class="dialog-actions">
+    <button class="secondary" id="later">
+     Not now
+    </button>
+    <button id="callNext">
+     Call next patient
+    </button>
+   </div>
+  </dialog>
+  <dialog id="deleteDialog" aria-labelledby="deleteTitle">
+   <h2 id="deleteTitle">Delete appointment?</h2>
+   <p id="deleteText"></p>
+   <p class="muted">The appointment number will not be reused.</p>
+   <div class="dialog-actions">
+    <button class="secondary" id="cancelDelete" autofocus>Cancel</button>
+    <button class="danger" id="confirmDelete">Delete appointment</button>
+   </div>
+  </dialog>
+  <script src="/live.js">
+  </script>
+  <script src="/doctor.js">
+  </script>
+ </body>
+</html>

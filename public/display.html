@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width,initial-scale=1" name="viewport"/>
+  <title>
+   Waiting-room display
+  </title>
+  <link href="/display.css" rel="stylesheet"/>
+ </head>
+ <body>
+  <header>
+   <div>
+    <h1>
+     Patient waiting area
+    </h1>
+    <small>
+     Appointment queue
+    </small>
+   </div>
+   <span id="connection" role="status">
+    Connecting…
+   </span>
+  </header>
+  <main>
+   <section aria-live="polite" class="current">
+    <div id="label">
+     WAITING AREA
+    </div>
+    <div class="placeholder" id="token">
+     Token Number
+    </div>
+    <div class="placeholder" id="name">
+     Patient Name
+    </div>
+    <div id="status">
+     Waiting for appointment data
+    </div>
+   </section>
+   <section class="queue">
+    <div class="heading">
+     <h2>
+      Upcoming appointments
+     </h2>
+     <small>
+      Next 3
+     </small>
+    </div>
+    <div class="entry queue-columns">
+     <span>
+      Token number
+     </span>
+     <span>
+      Patient name
+     </span>
+     <span>
+      Status
+     </span>
+    </div>
+    <div id="upcoming">
+    </div>
+    <p id="empty">
+     No patients waiting
+    </p>
+   </section>
+  </main>
+  <footer>
+   <button aria-pressed="true" id="sound">
+    Disable sound
+   </button>
+   <span id="audioHint" role="status">
+   </span>
+   <button id="fullscreen">
+    Fullscreen
+   </button>
+  </footer>
+  <script src="/live.js">
+  </script>
+  <script src="/audio.js"></script>
+  <script src="/display.js">
+  </script>
+ </body>
+</html>

@@ -1,0 +1,6 @@
+{
+  "columns": [
+    { "field": "id", "type": "number", "primary": true, "isConsider": true },
+    { "field": "last", "type": "number", "isConsider": true }
+  ]
+}

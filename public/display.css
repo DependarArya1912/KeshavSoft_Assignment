@@ -1,0 +1,243 @@
+* {
+    box-sizing: border-box;
+}
+body {
+    margin: 0;
+    min-height: 100vh;
+    min-height: 100dvh;
+    font: 16px/1.35 system-ui,sans-serif;
+    display: flex;
+    flex-direction: column;
+}
+header,footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: clamp(8px,1.6vh,18px) 5vw;
+}
+header {
+    border-bottom: 1px solid #31504e;
+}
+h1,h2,p {
+    margin: 0;
+}
+h1 {
+    font-size: clamp(18px,2.5vh,28px);
+}
+small,#connection {
+    color: #a4d8d0;
+}
+main {
+    margin: auto;
+    display: grid;
+    flex: 1;
+}
+.current {
+    text-align: center;
+}
+#label {
+    color: #a4d8d0;
+    font-size: clamp(16px,2.8vh,28px);
+    letter-spacing: .08em;
+}
+#token {
+    line-height: 1.05;
+    font-weight: 800;
+    margin: 4px 0;
+}
+#name {
+    overflow-wrap: anywhere;
+    line-height: 1.15;
+}
+#status {
+    display: inline-block;
+    margin-top: clamp(6px,1.5vh,14px);
+    padding: 7px 16px;
+    border-radius: 8px;
+    background: #164e49;
+    color: #d4f4ed;
+    font-size: clamp(14px,2.3vh,22px);
+}
+.heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+}
+h2 {
+    font-size: clamp(16px,2.5vh,26px);
+}
+.entry {
+    display: grid;
+    align-items: center;
+    border-top: 1px solid #31504e;
+    padding: clamp(6px,1.3vh,13px) 0;
+}
+#upcoming .entry:first-child {
+    margin-top: 0;
+}
+.entry:last-child {
+    padding-bottom: 0;
+}
+.entry span {
+    overflow-wrap: anywhere;
+}
+.entry small {
+    font-size: clamp(12px,1.8vh,18px);
+}
+button {
+    background: transparent;
+    color: #c4e8e1;
+    border: 1px solid #527c75;
+    border-radius: 7px;
+    padding: 5px 10px;
+    font: inherit;
+    cursor: pointer;
+}
+button:focus-visible {
+    outline: 3px solid #f6d38b;
+}
+#empty {
+    color: #a4d8d0;
+    margin-top: 10px;
+}
+footer {
+    margin: 0 auto;
+    font-size: 14px;
+}
+@media (max-width:480px) {
+    .entry {
+        grid-template-columns: 70px 1fr auto;
+        gap: 6px;
+    }
+    header,footer {
+        padding: 10px 4vw;
+    }
+}
+@media (max-height:480px) and (min-width:700px) {
+    main {
+        grid-template-columns: 1fr 1fr;
+        align-items: center;
+        width: 100%;
+        max-width: 1200px;
+    }
+    #token {
+        font-size: clamp(42px,15vh,100px);
+    }
+}
+#token.placeholder {
+    color: #a4c2bf;
+}
+#name.placeholder {
+    color: #a4c2bf;
+}
+.queue-columns {
+    margin-top: 8px;
+    color: #a4d8d0;
+    font-size: clamp(12px,1.8vh,18px);
+    padding: 5px 0;
+}
+.queue-columns.entry {
+    border-top: 0;
+}
+body {
+    background: #073d3e;
+    color: #f5f7f8;
+}
+header,footer {
+    border-color: #396665;
+}
+header {
+    background: #063536;
+}
+small,#connection,#label {
+    color: #99f6e4;
+}
+main {
+    width: min(1500px,100%);
+    grid-template-columns: minmax(0,3fr) minmax(0,2fr);
+    align-items: center;
+    align-content: center;
+    gap: clamp(18px,4vw,64px);
+    padding: clamp(12px,3vh,36px) 5vw;
+}
+.current {
+    min-width: 0;
+    padding: 12px 0;
+}
+#token {
+    font-size: clamp(48px,min(12vw,23vh),180px);
+    overflow-wrap: anywhere;
+}
+#name {
+    font-size: clamp(24px,5vh,54px);
+}
+#status.Called {
+    background: #fde68a;
+    color: #392800;
+}
+.queue {
+    min-width: 0;
+    background: transparent;
+    border: 0;
+    border-left: 1px solid #396665;
+    border-radius: 0;
+    padding: 12px 0 12px clamp(16px,3vw,48px);
+}
+.entry {
+    grid-template-columns: minmax(65px,1fr) minmax(0,1.5fr) auto;
+    gap: 10px;
+    border-color: #396665;
+    font-size: clamp(15px,2.8vh,28px);
+}
+.queue-columns.entry {
+    font-size: clamp(12px,1.8vh,18px);
+}
+footer {
+    width: 100%;
+    border-top: 1px solid #396665;
+}
+#audioHint {
+    color: #99f6e4;
+    font-size: 12px;
+    flex: 1;
+}
+#audioHint:empty {
+    display: none;
+}
+#token.placeholder {
+    font-size: clamp(28px,5vw,64px);
+}
+@media (max-width:760px) {
+    main {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+    .queue {
+        border-left: 0;
+        border-top: 1px solid #396665;
+        padding: 16px 0 0;
+    }
+    #token {
+        font-size: clamp(48px,16vw,110px);
+    }
+    footer {
+        flex-wrap: wrap;
+    }
+}
+@media (max-height:480px) and (min-width:761px) {
+    main {
+        padding: 8px 4vw;
+        gap: 20px;
+    }
+    #token {
+        font-size: clamp(42px,20vh,100px);
+    }
+    .entry {
+        padding: 5px 0;
+    }
+    header,footer {
+        padding: 6px 4vw;
+    }
+}

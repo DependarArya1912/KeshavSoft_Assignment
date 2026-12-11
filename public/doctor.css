@@ -1,0 +1,318 @@
+* {
+    box-sizing: border-box;
+}
+body {
+    margin: 0;
+    background: #f5f7f8;
+    color: #203431;
+    font: 15px/1.5 system-ui,sans-serif;
+}
+header {
+    background: #0f766e;
+    color: #fff;
+    border-bottom: 1px solid #0f766e;
+    padding: 20px max(20px,calc((100% - 1100px)/2));
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+h1,h2,p {
+    margin: 0;
+}
+h1 {
+    font-size: 23px;
+}
+h2 {
+    font-size: 17px;
+}
+small,.muted {
+    color: #60736e;
+}
+a {
+    color: #0f766e;
+}
+main {
+    max-width: 1140px;
+    margin: auto;
+    padding: 28px 20px;
+    display: grid;
+    gap: 20px;
+}
+.panel {
+    background: white;
+    border: 1px solid #dce5e1;
+    border-radius: 12px;
+    padding: 20px;
+}
+form {
+    display: flex;
+    align-items: end;
+    gap: 14px;
+    flex-wrap: wrap;
+    margin-top: 16px;
+}
+label {
+    display: grid;
+    gap: 6px;
+    flex: 1;
+    min-width: 180px;
+}
+input,select,button {
+    font: inherit;
+    border: 1px solid #cbd8d3;
+    border-radius: 7px;
+    padding: 10px 12px;
+}
+button {
+    background: #0f766e;
+    color: white;
+    border-color: #0f766e;
+    cursor: pointer;
+}
+button.secondary {
+    background: white;
+    color: #24524b;
+    border-color: #cbd8d3;
+}
+button:disabled {
+    opacity: .45;
+    cursor: not-allowed;
+}
+button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible {
+    outline: 3px solid #65b9ad;
+    outline-offset: 2px;
+}
+.counts {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 12px;
+}
+.counts div {
+    background: white;
+    border: 1px solid #dce5e1;
+    border-radius: 10px;
+    padding: 14px 18px;
+}
+.counts strong {
+    display: block;
+    font-size: 25px;
+}
+.heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+.table {
+    overflow: auto;
+    margin-top: 12px;
+}
+table {
+    border-collapse: collapse;
+    width: 100%;
+    white-space: nowrap;
+}
+th,td {
+    text-align: left;
+    padding: 13px 10px;
+    border-bottom: 1px solid #e5ebe8;
+}
+th {
+    font-size: 13px;
+    color: #60736e;
+}
+tr:last-child td {
+    border: 0;
+}
+.tag {
+    display: inline-block;
+    border-radius: 20px;
+    padding: 4px 10px;
+    font-size: 12px;
+    font-weight: 600;
+}
+.Waiting {
+    background: #edf1f3;
+    color: #465a65;
+}
+.Called {
+    background: #fff0d7;
+    color: #92500a;
+}
+.Completed {
+    background: #e0f2e8;
+    color: #216441;
+}
+.actions {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+.actions button,.actions select {
+    padding: 7px 10px;
+    font-size: 13px;
+}
+#message:empty {
+    display: none;
+}
+#message {
+    color: #a22b2b;
+}
+#connection {
+    font-size: 13px;
+    color: #60736e;
+}
+dialog {
+    border: 1px solid #dce5e1;
+    border-radius: 14px;
+    padding: 26px;
+    width: min(420px,92vw);
+    color: inherit;
+}
+dialog::backdrop {
+    background: #142c2880;
+}
+dialog p {
+    margin: 12px 0;
+}
+.dialog-actions {
+    display: flex;
+    gap: 10px;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+}
+.token {
+    font-size: 40px;
+    color: #0f766e;
+    font-weight: 700;
+}
+#slip {
+    text-align: center;
+}
+@media (max-width:550px) {
+    main {
+        padding: 16px 12px;
+    }
+    .panel {
+        padding: 14px;
+    }
+    .counts div {
+        padding: 10px;
+    }
+    .counts strong {
+        font-size: 20px;
+    }
+    form button {
+        width: 100%;
+    }
+}
+@media print {
+    body>*:not(#slip) {
+        display: none !important;
+    }
+    #slip {
+        position: static;
+        border: 0;
+    }
+    #slip .dialog-actions {
+        display: none;
+    }
+}
+header small,header a,header #connection {
+    color: #e0f7f3;
+}
+.counts div:nth-child(1) {
+    background: #bfe8e5;
+    color: #115e59;
+    border-color: #a6d8d3;
+}
+.counts div:nth-child(2) {
+    background: #fce5ae;
+    color: #92400e;
+    border-color: #eed49a;
+}
+.counts div:nth-child(3) {
+    background: #c9ead3;
+    color: #166534;
+    border-color: #b1d9bd;
+}
+.counts small {
+    color: inherit;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+.counts svg {
+    width: 18px;
+    height: 18px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+.queue-filters {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    align-items: center;
+}
+.queue-filters input {
+    width: min(290px, 100%);
+}
+button.danger {
+    background: #b91c1c;
+    border-color: #b91c1c;
+}
+
+/* Make the waiting-room display easy to discover in the teal header. */
+.header-actions {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 6px;
+    max-width: 100%;
+}
+header .display-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    padding: 10px 14px;
+    background: #0f766e;
+    color: white;
+    border: 2px solid #99f6e4;
+    border-radius: 8px;
+    font-weight: 600;
+    text-decoration: none;
+    box-shadow: 0 2px 6px #064e4b66;
+}
+header .display-link:hover {
+    background: #115e59;
+}
+header .display-link:focus-visible {
+    outline-color: white;
+}
+.display-link svg {
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+@media (max-width:550px) {
+    .header-actions {
+        width: 100%;
+        align-items: stretch;
+    }
+    .header-actions #connection {
+        text-align: right;
+    }
+}
