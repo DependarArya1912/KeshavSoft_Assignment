@@ -9,7 +9,20 @@ const post = async (url, body) => {
     return data;
 };
 const nextPatient = () => patients.filter(p => p.status === 'Waiting').sort((a, b) => a.id - b.id)[0];
-function updatePrompt() { const p = nextPatient(); $('nextText').textContent = p ? `Call ${p.token} · ${p.name} next?` : 'No patients are waiting.'; $('callNext').hidden = !p; $('callNext').disabled = busy || patients.some(a => a.status === 'Called'); }
+
+function updatePrompt() {
+    const p = nextPatient();
+
+    $('nextText').textContent = p
+        ? `Call ${p.token} · ${p.name} next?`
+        : 'No patients are waiting.';
+
+    $('later').textContent = p ? 'Not now' : 'OK';
+
+    $('callNext').hidden = !p;
+    $('callNext').disabled =
+        busy || patients.some(a => a.status === 'Called');
+}
 function render() {
     for (const s of statuses)
         $(s).textContent = patients.filter(p => p.status === s).length;
